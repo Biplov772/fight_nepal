@@ -35,7 +35,32 @@ class CreateEventRequest(BaseModel):
 
 @app.post("/event")
 def create_event(event: CreateEventRequest):
+    insertStatement = f"""
+    INSERT INTO events (
+    "eventName", 
+    "participantOne",
+    "participantTwo",
+      "time", 
+      "winner"
+      ) VALUES (
+    {event.eventName},
+    {event.participantOne},
+    {event.parrticipantTwo},
+    {event.time},
+    {event.winner}
+    );
+    """
+
+    cursor = con.cursor()
+    res = cursor.execute(insertStatement)
+    affected = res.recount()
+    print(f"Inserted {affected} rows in the database")
+    
+
+
     return event
+
+
 
 
 @app.get("/event/delete")
